@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>逢いたくていま — 12孔 AC 陶笛指法谱（视频实录校对版）</title>
+<style>
+  :root {
+    --desk: #edf0f4;
+    --paper: #ffffff;
+    --ink: #111317;
+    --muted: #56606d;
+    --border: #dfe4ea;
+    --accent: #3d8b40;
+    --sharp: #b84418;
+    --active: #fff4b8;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Hiragino Kaku Gothic ProN", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    --font-num: "Georgia", "Times New Roman", "Songti SC", "PingFang SC", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Toolbar (screen only) */
+  .toolbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .tb-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .pill {
+    font-weight: 700; font-size: 13.5px; color: #2b6e2f;
+    background: #edf8ed; border: 1px solid #c6e6c7;
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .btn {
+    border: 1px solid #d0d7de; background: #fff; color: #222;
+    font-size: 12.5px; font-weight: 500; font-family: inherit;
+    padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.14s;
+  }
+  .btn:hover { background: #f5f7fa; border-color: #aeb7c2; }
+  .btn.active { background: #ebf7eb; border-color: #6ab04c; color: #225925; font-weight: 600; }
+  .btn.primary { background: #2f7d32; border-color: #2f7d32; color: #fff; }
+  .btn.primary:hover { background: #246527; }
+  .btn.danger { background: #fff1f0; border-color: #ffa39e; color: #cf1322; }
+  .bpm-box {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--muted);
+    background: #f6f8fa; border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 9px;
+  }
+  .bpm-box input { width: 70px; accent-color: var(--accent); }
+
+  /* Sheet Container - Matches 青花瓷 Clean White Paper */
+  .page-wrap {
+    max-width: 1320px;
+    margin: 20px auto 96px;
+    padding: 0 14px;
+  }
+  .sheet {
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 4px 24px rgba(15,23,42,0.08);
+    padding: 34px 40px 44px;
+    border: 1px solid #e4e8ee;
+  }
+
+  /* Classic Header (Matches 青花瓷 reference layout) */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .h-left {
+    display: flex; flex-direction: column; gap: 6px;
+    font-size: 14px; color: #181a1f;
+  }
+  .key-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 17px; font-weight: 600;
+  }
+  .time-sig {
+    display: inline-flex; flex-direction: column; align-items: center;
+    line-height: 1.02; font-size: 15px; font-weight: 700;
+  }
+  .time-sig .bar { width: 14px; height: 1.4px; background: #111; margin: 1.5px 0; }
+  .key-sub {
+    font-size: 12px; font-weight: 500; color: #475569;
+    background: #f4f6f8; border: 1px solid #e2e8f0;
+    padding: 2px 7px; border-radius: 4px;
+  }
+  .order-row {
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .box-tag {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 21px; height: 21px; padding: 0 3px; border: 1.4px solid #1a1a1a;
+    font-size: 13px; font-weight: 600; line-height: 1; background: #fff;
+    cursor: pointer;
+  }
+  .box-tag:hover { background: #f0f9f0; }
+  .inst-note { font-size: 13.5px; color: #222; }
+
+  .h-center { text-align: center; padding-top: 2px; }
+  .title {
+    margin: 0; font-size: 36px; font-weight: 700; letter-spacing: 3px;
+    color: #111; line-height: 1.2;
+  }
+  .subtitle {
+    margin-top: 5px; font-size: 13px; color: #555;
+  }
+
+  .h-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+    font-size: 14px; color: #222;
+  }
+  .range-row { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; }
+  .jp-inline { position: relative; display: inline-block; font-family: var(--font-num); font-weight: 700; font-size: 17px; padding: 0 2px; }
+  .jp-inline .d-bot { position: absolute; left: 50%; bottom: -4.5px; transform: translateX(-50%); font-size: 11px; line-height: 1; }
+  .jp-inline .d-top { position: absolute; left: 50%; top: -5.5px; transform: translateX(-50%); font-size: 11px; line-height: 1; }
+
+  /* Intro line in parentheses like 青花瓷 */
+  .intro-line {
+    text-align: center;
+    font-size: 14px;
+    color: #222;
+    padding: 8px 0 14px;
+    border-bottom: 1px dashed #e5e9ef;
+    margin-bottom: 16px;
+    letter-spacing: 0.4px;
+  }
+  .intro-line code {
+    font-family: var(--font-num);
+    font-size: 15px;
+    font-weight: 600;
+    background: none;
+    padding: 0 3px;
+  }
+
+  /* Section blocks */
+  .sec-block { margin-bottom: 14px; }
+  .sec-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 6px 0 2px;
+    padding: 2px 4px;
+  }
+  .sec-meta-left {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12.5px; color: #55606e;
+  }
+  .sec-meta-left strong { color: #1b2430; font-size: 13.5px; }
+  .ts-pill {
+    font-size: 11.5px; color: #2f6d31; background: #eef7ee;
+    border: 1px solid #cce6cd; border-radius: 999px; padding: 1px 8px;
+  }
+
+  /* SVG Row Container */
+  .score-svg-row {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 6px;
+  }
+  .score-svg-row svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Interactive hover/playing states inside SVG */
+  .note-hit { cursor: pointer; }
+  .note-hit .hit-bg { fill: transparent; transition: fill 0.12s; }
+  .note-hit:hover .hit-bg { fill: rgba(130, 195, 70, 0.14); }
+  .note-hit.playing .hit-bg { fill: rgba(250, 204, 21, 0.34); }
+  body.highlight-sharps .note-hit.is-sharp .jp-text,
+  body.highlight-sharps .note-hit.is-sharp .jp-acc { fill: var(--sharp); }
+  body.hide-diagrams .oc-diagram { display: none; }
+  body.hide-lyrics .lyr-text { display: none; }
+  body:not(.show-movable) .mov-text { display: none; }
+
+  /* Reference Fingering Chart at Bottom */
+  .ref-section {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1.5px solid #e2e8f0;
+  }
+  .ref-title {
+    font-size: 16px; font-weight: 700; margin: 0 0 12px; color: #111;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .ref-card {
+    border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 8px 6px 7px; text-align: center; background: #fafbfc;
+    cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .ref-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .ref-card.sharp-card { background: #fff7f2; border-color: #f4cbb6; }
+  .ref-card-jp { font-family: var(--font-num); font-size: 16px; font-weight: 700; color: #111; }
+  .ref-card.sharp-card .ref-card-jp { color: var(--sharp); }
+  .ref-card-pitch { font-size: 11px; color: #64748b; margin-bottom: 3px; }
+  .ref-card svg { width: 120px; height: 86px; display: block; margin: 2px auto; }
+  .ref-card-mov { font-size: 11px; color: #2f7d32; font-weight: 600; margin-top: 2px; }
+
+  .notes-box {
+    margin-top: 14px;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 12px 16px; font-size: 12.5px; color: #334155; line-height: 1.65;
+  }
+  .notes-box ul { margin: 4px 0 0; padding-left: 18px; }
+
+  /* Floating Inspector HUD */
+  .hud {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    z-index: 120; background: rgba(20, 24, 30, 0.94); color: #f8fafc;
+    border-radius: 12px; padding: 9px 16px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.24);
+    max-width: calc(100vw - 24px);
+  }
+  .hud-oc { background: #fff; border-radius: 7px; padding: 3px 7px; }
+  .hud-oc svg { width: 108px; height: 78px; display: block; }
+  .hud-main { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .hud-tag { font-size: 11px; background: rgba(156,211,93,0.22); color: #c7f28f; padding: 1px 7px; border-radius: 999px; }
+  .hud-desc { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+  .hud-x { border: none; background: rgba(255,255,255,0.12); color: #fff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; }
+  body.hide-hud .hud { display: none; }
+
+  @media (max-width: 900px) {
+    .ref-grid { grid-template-columns: repeat(4, 1fr); }
+    .sheet { padding: 20px 16px 28px; }
+  }
+  /* Phones: keep notes readable and let each row scroll sideways */
+  @media screen and (max-width: 700px) {
+    .toolbar { position: static; }
+    .header { grid-template-columns: 1fr; }
+    .h-center { order: -1; }
+    .title { font-size: 28px; }
+    .h-right { align-items: flex-start; }
+    .score-svg-row svg { width: 860px; }
+    .ref-grid { grid-template-columns: repeat(2, 1fr); }
+    .sec-meta { flex-wrap: wrap; row-gap: 6px; }
+    .hud { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; min-width: 0; transform: none; padding: 6px 8px; gap: 8px; }
+    .hud-oc { padding: 1px 4px; }
+    .hud-oc svg { width: 62px; height: 45px; }
+    .hud-main { white-space: nowrap; }
+    .hud-desc { font-size: 11px; line-height: 1.35; }
+    .hud-x { flex: none; margin-left: auto; }
+  }
+
+  /* Print / Static Image Mode */
+  @media print {
+    @page { size: A4 landscape; margin: 8mm 10mm; }
+    body { background: #fff; }
+    .toolbar, .hud, .sec-play-btn { display: none !important; }
+    .page-wrap { max-width: none; margin: 0; padding: 0; }
+    .sheet { box-shadow: none; border: none; padding: 0; }
+    .score-svg-row, .ref-section { break-inside: avoid; }
+    .sec-meta { break-after: avoid; }
+    .ref-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+  body.export-clean {
+    background: #ffffff;
+  }
+  body.export-clean .toolbar,
+  body.export-clean .hud,
+  body.export-clean .sec-play-btn { display: none !important; }
+  body.export-clean .page-wrap { max-width: 1320px; margin: 0 auto; padding: 0; }
+  body.export-clean .sheet { box-shadow: none; border: none; border-radius: 0; padding: 28px 36px 32px; }
+</style>
+</head>
+<body class="highlight-sharps">
+
+<header class="toolbar">
+  <div class="tb-group">
+    <span class="pill">🎵 12孔 AC 陶笛指法谱（视频实录校对）</span>
+    <button class="btn primary" id="btn-play-all">▶ 整曲试听</button>
+    <button class="btn danger" id="btn-stop" style="display:none;">■ 停止</button>
+    <label class="bpm-box">
+      速度 <input type="range" id="bpm-slider" min="52" max="90" value="70" />
+      <strong id="bpm-val">70</strong> BPM
+    </label>
+  </div>
+  <div class="tb-group">
+    <button class="btn active" id="t-diag">指法图</button>
+    <button class="btn active" id="t-sharp">高亮升音</button>
+    <button class="btn" id="t-mov">首调对照 (1=A)</button>
+    <button class="btn active" id="t-hud">指法浮窗</button>
+    <button class="btn" id="btn-print">🖨 打印 / PDF</button>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <article class="sheet">
+    <!-- Header matching 青花瓷 reference layout -->
+    <section class="header">
+      <div class="h-left">
+        <div class="key-row">
+          <span>1 = C</span>
+          <span class="time-sig" aria-label="4/4拍"><span>4</span><span class="bar"></span><span>4</span></span>
+          <span class="key-sub">AC固定调指法 · 实奏 1 = A（♩≈70）</span>
+        </div>
+        <div class="order-row">
+          <span>演奏顺序：</span>
+          <span class="box-tag" data-jump="sec-a1">A₁</span>
+          <span class="box-tag" data-jump="sec-b1">B₁</span>
+          <span class="box-tag" data-jump="sec-c1">C₁</span>
+          <span class="box-tag" data-jump="sec-a2">A₂</span>
+          <span class="box-tag" data-jump="sec-b2">B₂</span>
+          <span class="box-tag" data-jump="sec-c2">C₂</span>
+          <span class="box-tag" data-jump="sec-d">D</span>
+          <span class="box-tag" data-jump="sec-c3">C₃</span>
+        </div>
+        <div class="inst-note">十二孔陶笛AC调指法（依视频演奏实录逐音校对）</div>
+        <div class="inst-note">第 18、33、51 小节为 2/4 拍</div>
+      </div>
+
+      <div class="h-center">
+        <h1 class="title">逢いたくていま</h1>
+        <div class="subtitle">此刻好想见你 · 日剧《仁医 / JIN-仁-》主题曲</div>
+      </div>
+
+      <div class="h-right">
+        <div class="range-row">
+          <span>音域</span>
+          <span class="jp-inline">6<span class="d-bot">·</span></span>
+          <span>到</span>
+          <span class="jp-inline"><span class="d-top">·</span>#4</span>
+        </div>
+        <div>MISIA 作词</div>
+        <div>Jun Sasaki 作曲</div>
+      </div>
+    </section>
+
+    <div class="intro-line">
+      （前奏 00:00–00:17：纯钢琴伴奏，连弱起小节共 5 小节；陶笛在第 5 小节第 4 拍弱起 <code>| 0 0 0 <u><u>#1 2</u></u> <u>3</u> |</code> 进入 A₁ 段 [00:17]；C₃ 末长音收于中音 <code>6</code> [05:03–05:09]）
+    </div>
+
+    <div id="score-root"></div>
+
+    <!-- Bottom 15-Note Fingering Chart -->
+    <section class="ref-section">
+      <h2 class="ref-title">本曲 15 音指法总览（12孔 AC 管 · 依视频画面核对 · 点击试听）</h2>
+      <div class="ref-grid" id="ref-grid"></div>
+      <div class="notes-box">
+        <strong>读谱与视频实拍指法校对说明：</strong>
+        <ul>
+          <li><strong>图例</strong>：绿色笛身按演奏者视角绘制。左侧 4 孔为左手，从笛身粗端往中间依次是食指、中指、无名指、小指，中指孔旁的小孔是左副孔；右侧 4 孔为右手食指→小指，食指与中指孔上方的小孔是右副孔；笛身下方两孔为背面左右大拇指孔。<strong>实心黑点 = 按住</strong>，<strong>空心白圈 = 抬起</strong>。</li>
+          <li><strong>高音区指法（依视频画面）</strong>：<code>#5</code>、<code>6</code> 抬左手无名指；<code>7</code> 再抬中指；<code>#1'</code> 换成按中指、抬食指；<code>2'</code>、<code>3'</code> 正面只留左手小指；<code>#4'</code>（04:53，全曲一次）全部放开。<strong>左手小指从 <code>#5</code> 到 <code>3'</code> 一直按着。</strong>背面两个拇指孔在画面里看不到，<code>#1'</code> 以上的拇指按法是根据透光和常用指法表推断的。</li>
+          <li><strong>关键变化音提示</strong>：主歌第 6–7 小节（00:36 / 00:39）和第 39–40 小节出现自然中音 <code>1</code>（C5，十主孔全按、两副孔打开）；桥段第 66–67 小节（03:58）出现自然中音 <code>4</code>（F5，左手全按＋仅按右食指），随后半音级进 <code>4 → #4 → #5</code>。</li>
+          <li><strong>各遍不同之处</strong>：第二段主歌第 36、44 小节吹 <code>#5 #5 6 #5 #5 #4</code>，与第一段的第 3、11 小节都不同；C₂、C₃ 的第 58、80 小节比 C₁ 多一个低音 <code>3</code>；C₃ 第 83 小节升到 <code>#4'</code>，后面改走 <code>#1' 7 #1' 3 #1'</code>；C₂ 结尾没有 C₁、C₃ 的「<code>#5 7 6</code>」尾句，长音 <code>6</code> 直接接桥段。</li>
+          <li><strong>节奏线说明</strong>：音符下方<strong>一条横线</strong>为八分音符（半拍），<strong>两条</strong>为十六分音符（四分之一拍），<strong>三条</strong>为三十二分音符；数字右侧小圆点为附点（延长前音一半时值），<code>—</code> 为延音一拍。同音之间的弧线是延音线，<strong>后一个音不重新吐音，指法图画成浅色</strong>；不同音之间的弧线是连音线。左上角的小字是装饰音，<strong>↗</strong> 表示从下方滑上来。小节线下的灰色小数字是小节号。</li>
+          <li><strong>版权</strong>：词曲版权归原作者所有，本页不含歌词，仅供个人练习。</li>
+        </ul>
+      </div>
+    </section>
+  </article>
+</main>
+
+<aside class="hud" id="hud">
+  <div class="hud-oc" id="hud-oc"></div>
+  <div>
+    <div class="hud-main"><span id="hud-name">#1（C#5）</span><span class="hud-tag" id="hud-mov">首调 1=A → 中音 3</span></div>
+    <div class="hud-desc" id="hud-desc">左手全按，右手抬小指 + 中指兼按右小副孔</div>
+  </div>
+  <button class="hud-x" id="hud-close" title="隐藏浮窗">×</button>
+</aside>
+
+<script>
+const NOTE_DB = {"6.": {"digit": "6", "oct": -1, "sharp": false, "pitch": "A4", "freq": 440.0, "movable": "1", "movableText": "首调 1=A → 中音 1", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "LS", "R1", "R2", "R3", "R4", "RS"], "desc": "12孔全按（含左右小副孔），气息轻缓平稳（视频 00:35）"}, "7.": {"digit": "7", "oct": -1, "sharp": false, "pitch": "B4", "freq": 493.88, "movable": "2", "movableText": "首调 1=A → 中音 2", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "R1", "R2", "R3", "R4", "RS"], "desc": "十主孔+双拇指全按 + 按右小副孔，抬左小副孔（视频 00:42）"}, "1": {"digit": "1", "oct": 0, "sharp": false, "pitch": "C5", "freq": 523.25, "movable": "b3", "movableText": "首调 1=A → 降3 (b3)", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "R1", "R2", "R3", "R4"], "desc": "十主孔+双拇指全按，左右两小副孔全开（视频 00:39）"}, "#1": {"digit": "1", "oct": 0, "sharp": true, "pitch": "C#5", "freq": 554.37, "movable": "3", "movableText": "首调 1=A → 中音 3", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "R1", "R2", "R3", "RS"], "desc": "左手全按，右手抬小指 + 中指兼按右小副孔（视频 00:21 / 02:38）"}, "2": {"digit": "2", "oct": 0, "sharp": false, "pitch": "D5", "freq": 587.33, "movable": "4", "movableText": "首调 1=A → 中音 4", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "R1", "R2", "R3"], "desc": "左手全按，右手仅抬小指，两副孔全开（视频 00:32）"}, "3": {"digit": "3", "oct": 0, "sharp": false, "pitch": "E5", "freq": 659.25, "movable": "5", "movableText": "首调 1=A → 中音 5", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "R1", "R2"], "desc": "左手全按，右手按食指、中指，抬无名指与小指（视频 00:18）"}, "4": {"digit": "4", "oct": 0, "sharp": false, "pitch": "F5", "freq": 698.46, "movable": "b6", "movableText": "首调 1=A → 降6 (b6)", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "R1"], "desc": "左手全按，右手仅按食指（桥段半音爬升，视频 03:58）"}, "#4": {"digit": "4", "oct": 0, "sharp": true, "pitch": "F#5", "freq": 739.99, "movable": "6", "movableText": "首调 1=A → 中音 6", "closed": ["LT", "RT", "L4", "L3", "L2", "L1", "R3"], "desc": "左手全按，右手仅按无名指 R3（视频 00:28 / 02:18 实拍；台式AC亦可按右中指R2）"}, "#5": {"digit": "5", "oct": 0, "sharp": true, "pitch": "G#5", "freq": 830.61, "movable": "7", "movableText": "首调 1=A → 中音 7", "closed": ["LT", "RT", "L1", "L2", "L4", "R3"], "desc": "左手只抬无名指（食指、中指、小指按住），右手仅按无名指 R3（视频 00:25 / 02:49；台式AC亦可按右中指R2）"}, "6": {"digit": "6", "oct": 0, "sharp": false, "pitch": "A5", "freq": 880.0, "movable": "1'", "movableText": "首调 1=A → 高音 1'", "closed": ["LT", "RT", "L1", "L2", "L4"], "desc": "左手只抬无名指，右手四指全抬，双拇指按住（视频 00:24 / 05:05）"}, "7": {"digit": "7", "oct": 0, "sharp": false, "pitch": "B5", "freq": 987.77, "movable": "2'", "movableText": "首调 1=A → 高音 2'", "closed": ["LT", "RT", "L1", "L4"], "desc": "左手抬中指、无名指，按食指、小指；右手全抬，双拇指按住（视频 01:14 / 03:02）"}, "#1'": {"digit": "1", "oct": 1, "sharp": true, "pitch": "C#6", "freq": 1108.73, "movable": "3'", "movableText": "首调 1=A → 高音 3'", "closed": ["RT", "L2", "L4"], "desc": "从 7 换过来：抬食指、按中指，小指不动；右手四指全抬，右拇指按住、左拇指放开（视频 01:03 / 01:22）"}, "2'": {"digit": "2", "oct": 1, "sharp": false, "pitch": "D6", "freq": 1174.66, "movable": "4'", "movableText": "首调 1=A → 高音 4'", "closed": ["RT", "L4"], "desc": "正面只按左手小指，右拇指按住、左拇指放开（视频 01:18 / 04:22）"}, "3'": {"digit": "3", "oct": 1, "sharp": false, "pitch": "E6", "freq": 1318.51, "movable": "5'", "movableText": "首调 1=A → 高音 5'", "closed": ["L4"], "desc": "只按左手小指，双拇指都放开，气息集中（视频 01:17 / 03:07）"}, "#4'": {"digit": "4", "oct": 1, "sharp": true, "pitch": "F#6", "freq": 1479.98, "movable": "6'", "movableText": "首调 1=A → 高音 6'", "closed": [], "desc": "全部放开、用力吹，全曲只出现一次（视频 04:53；录音里这个音略偏低）"}};
+const SECTIONS = [{"id": "sec-a1", "box": "A₁", "title": "主歌 A₁（第一段）", "ts": "00:17 – 00:56 · 弱起至第 11 小节", "rows": [[{"bar": 0, "notes": [{"p": "0", "d": 1}, {"p": "0", "d": 1}, {"p": "0", "d": 1}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.25}, {"p": "3", "d": 0.5, "tie": true}]}, {"bar": 1, "notes": [{"p": "3", "d": 1, "tied_from": true}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "7.", "d": 0.75}, {"p": "6.", "d": 0.25}, {"p": "7.", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.25, "tie": true}]}], [{"bar": 2, "notes": [{"p": "#1", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "6", "d": 1.5}, {"p": "6", "d": 0.5}]}, {"bar": 3, "notes": [{"p": "#5", "d": 0.75}, {"p": "3", "d": 0.75}, {"p": "6.", "d": 0.5, "tie": true}, {"p": "6.", "d": 0.5, "tied_from": true}, {"p": "#4", "d": 0.5, "tie": true}, {"p": "#4", "d": 1, "tie": true, "tied_from": true}]}], [{"bar": 4, "notes": [{"p": "#4", "d": 1, "tied_from": true}, {"p": "-", "d": 1}, {"p": "0", "d": 0.75}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25, "tie": true}]}, {"bar": 5, "notes": [{"p": "#4", "d": 0.25, "tied_from": true}, {"p": "3", "d": 0.25}, {"p": "2", "d": 1}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.25}, {"p": "3", "d": 0.75}, {"p": "#4", "d": 0.75}, {"p": "6.", "d": 0.5, "tie": true}]}], [{"bar": 6, "notes": [{"p": "6.", "d": 1, "tie": true, "tied_from": true}, {"p": "6.", "d": 0.25, "tied_from": true}, {"p": "7.", "d": 0.25}, {"p": "1", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "3", "d": 0.75, "tie": true}, {"p": "3", "d": 0.5, "tied_from": true}, {"p": "2", "d": 0.5, "tie": true}]}, {"bar": 7, "notes": [{"p": "2", "d": 0.5, "tied_from": true}, {"p": "1", "d": 1}, {"p": "7.", "d": 0.25, "slur_s": true}, {"p": "1", "d": 0.75, "slur_e": true}, {"p": "7.", "d": 0.5, "tie": true}, {"p": "7.", "d": 1, "tie": true, "tied_from": true}]}], [{"bar": 8, "notes": [{"p": "7.", "d": 1, "tied_from": true}, {"p": "-", "d": 1}, {"p": "0", "d": 1}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.25}, {"p": "3", "d": 0.5, "tie": true}]}, {"bar": 9, "notes": [{"p": "3", "d": 1, "tied_from": true}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "7.", "d": 0.75}, {"p": "6.", "d": 0.25}, {"p": "7.", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.25, "tie": true}]}], [{"bar": 10, "notes": [{"p": "#1", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "6", "d": 1, "tie": true}, {"p": "6", "d": 0.5, "tied_from": true}, {"p": "6", "d": 0.5}]}, {"bar": 11, "notes": [{"p": "#5", "d": 0.75}, {"p": "3", "d": 0.75}, {"p": "#1", "d": 0.5}, {"p": "#5", "d": 0.75}, {"p": "#4", "d": 0.25, "tie": true}, {"p": "#4", "d": 1, "tie": true, "tied_from": true}]}]]}, {"id": "sec-b1", "box": "B₁", "title": "导歌 B₁", "ts": "00:57 – 01:16 · 第 12–17 小节", "rows": [[{"bar": 12, "notes": [{"p": "#4", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "2", "d": 0.25}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.25, "tie": true}]}], [{"bar": 13, "notes": [{"p": "#5", "d": 0.5, "tied_from": true}, {"p": "#5", "d": 0.5}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "7", "d": 0.25}]}], [{"bar": 14, "notes": [{"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.75}, {"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.75}]}, {"bar": 15, "notes": [{"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.75, "tie": true}, {"p": "2'", "d": 1, "tie": true, "tied_from": true}]}], [{"bar": 16, "notes": [{"p": "2'", "d": 0.5, "tied_from": true}, {"p": "0", "d": 0.25}, {"p": "2'", "d": 0.25, "slur_s": true}, {"p": "#1'", "d": 0.5}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "#1'", "d": 0.75, "slur_e": true, "g": ["#1'", "2'"]}, {"p": "7", "d": 0.25, "tie": true}, {"p": "7", "d": 1, "tie": true, "tied_from": true}]}, {"bar": 17, "notes": [{"p": "7", "d": 1, "tied_from": true}, {"p": "-", "d": 1}, {"p": "0", "d": 1}, {"p": "3'", "d": 1, "slide": true}]}]]}, {"id": "sec-c1", "box": "C₁", "title": "副歌 C₁", "ts": "01:16 – 02:03 · 第 18–32 小节", "rows": [[{"bar": 18, "notes": [{"p": "3'", "d": 1.5}, {"p": "3'", "d": 0.5}], "sig": "2/4"}, {"bar": 19, "notes": [{"p": "2'", "d": 1.5}, {"p": "#1'", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}, {"p": "#1'", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}], "sig": "4/4"}, {"bar": 20, "notes": [{"p": "#1'", "d": 1.5, "tied_from": true}, {"p": "2'", "d": 0.25}, {"p": "7", "d": 0.75}, {"p": "0", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "7", "d": 0.25, "tie": true}]}], [{"bar": 21, "notes": [{"p": "7", "d": 0.5, "tied_from": true}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "#4", "d": 1}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.5}]}, {"bar": 22, "notes": [{"p": "2", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "#1'", "d": 0.5, "slide": true}, {"p": "3'", "d": 0.75}, {"p": "2'", "d": 0.25, "tie": true}]}], [{"bar": 23, "notes": [{"p": "2'", "d": 1.5, "tied_from": true}, {"p": "3'", "d": 0.25, "slur_s": true}, {"p": "#1'", "d": 0.25, "tie": true, "slur_e": true}, {"p": "#1'", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}]}, {"bar": 24, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "7", "d": 0.75}, {"p": "0", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}]}], [{"bar": 25, "notes": [{"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}]}], [{"bar": 26, "notes": [{"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#1'", "d": 0.25, "slur_s": true}, {"p": "2'", "d": 0.25}, {"p": "#1'", "d": 0.75, "slur_e": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.5}]}], [{"bar": 27, "notes": [{"p": "2", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.25}, {"p": "7", "d": 1}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.5}]}, {"bar": 28, "notes": [{"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "3'", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 1}, {"p": "0", "d": 0.5}, {"p": "6", "d": 0.25}, {"p": "#1'", "d": 0.25}]}], [{"bar": 29, "notes": [{"p": "2'", "d": 1}, {"p": "0", "d": 0.25}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25, "tie": true}, {"p": "#4", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "6", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}]}, {"bar": 30, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.5, "g": ["#1'", "2'"]}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.5}]}], [{"bar": 31, "notes": [{"p": "#5", "d": 0.25}, {"p": "7", "d": 0.5}, {"p": "6", "d": 0.25, "tie": true, "g": ["6", "7"]}, {"p": "6", "d": 1, "tie": true, "tied_from": true}, {"p": "-", "d": 1}, {"p": "-", "d": 1}]}, {"bar": 32, "notes": [{"p": "6", "d": 1, "tied_from": true}, {"p": "-", "d": 1}, {"p": "0", "d": 1}, {"p": "0", "d": 1}]}]]}, {"id": "sec-a2", "box": "A₂", "title": "主歌 A₂（第二段）", "ts": "02:06 – 02:45 · 第 33–44 小节", "rows": [[{"bar": 33, "notes": [{"p": "0", "d": 1}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.25}, {"p": "3", "d": 0.5, "tie": true}], "sig": "2/4"}, {"bar": 34, "notes": [{"p": "3", "d": 1, "tied_from": true}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "7.", "d": 0.75}, {"p": "6.", "d": 0.25}, {"p": "7.", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.25, "tie": true}], "sig": "4/4"}], [{"bar": 35, "notes": [{"p": "#1", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "6", "d": 1.5}, {"p": "6", "d": 0.5}]}, {"bar": 36, "notes": [{"p": "#5", "d": 0.75}, {"p": "#5", "d": 0.25, "slur_s": true}, {"p": "6", "d": 0.5, "slur_e": true}, {"p": "#5", "d": 0.5}, {"p": "#5", "d": 0.75}, {"p": "#4", "d": 0.25, "tie": true}, {"p": "#4", "d": 1, "tie": true, "tied_from": true}]}], [{"bar": 37, "notes": [{"p": "#4", "d": 1.5, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "0", "d": 0.75}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25, "tie": true}]}, {"bar": 38, "notes": [{"p": "#4", "d": 0.25, "tied_from": true}, {"p": "#5", "d": 0.5}, {"p": "3", "d": 0.75}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.25}, {"p": "3", "d": 0.75}, {"p": "#4", "d": 0.75}, {"p": "6.", "d": 0.5, "tie": true}]}], [{"bar": 39, "notes": [{"p": "6.", "d": 1, "tie": true, "tied_from": true}, {"p": "6.", "d": 0.25, "tied_from": true}, {"p": "7.", "d": 0.25}, {"p": "1", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "3", "d": 0.75, "tie": true}, {"p": "3", "d": 0.5, "tied_from": true}, {"p": "2", "d": 0.5, "tie": true}]}, {"bar": 40, "notes": [{"p": "2", "d": 0.5, "tied_from": true}, {"p": "1", "d": 1}, {"p": "7.", "d": 0.25, "slur_s": true}, {"p": "1", "d": 0.75, "slur_e": true}, {"p": "7.", "d": 0.5, "tie": true}, {"p": "7.", "d": 1, "tie": true, "tied_from": true}]}], [{"bar": 41, "notes": [{"p": "7.", "d": 1, "tied_from": true}, {"p": "-", "d": 1}, {"p": "0", "d": 1}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.25}, {"p": "3", "d": 0.5, "tie": true}]}, {"bar": 42, "notes": [{"p": "3", "d": 1, "tied_from": true}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "7.", "d": 0.75}, {"p": "6.", "d": 0.25}, {"p": "7.", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.25, "tie": true}]}], [{"bar": 43, "notes": [{"p": "#1", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "#1", "d": 0.5}, {"p": "6", "d": 1, "tie": true}, {"p": "6", "d": 0.5, "tied_from": true}, {"p": "6", "d": 0.5}]}, {"bar": 44, "notes": [{"p": "#5", "d": 0.75}, {"p": "#5", "d": 0.25, "slur_s": true}, {"p": "6", "d": 0.5, "slur_e": true}, {"p": "#5", "d": 0.5}, {"p": "#5", "d": 0.75}, {"p": "#4", "d": 0.25, "tie": true}, {"p": "#4", "d": 1, "tie": true, "tied_from": true}]}]]}, {"id": "sec-b2", "box": "B₂", "title": "导歌 B₂", "ts": "02:46 – 03:05 · 第 45–50 小节", "rows": [[{"bar": 45, "notes": [{"p": "#4", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "2", "d": 0.25}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "#1", "d": 0.25}, {"p": "2", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.25, "tie": true}]}, {"bar": 46, "notes": [{"p": "#5", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "7", "d": 0.25, "g": ["#1'"]}]}], [{"bar": 47, "notes": [{"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.75}, {"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.75}]}, {"bar": 48, "notes": [{"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.75, "tie": true}, {"p": "2'", "d": 1, "tie": true, "tied_from": true}]}], [{"bar": 49, "notes": [{"p": "2'", "d": 0.5, "tied_from": true}, {"p": "0", "d": 0.25}, {"p": "2'", "d": 0.25, "slur_s": true}, {"p": "#1'", "d": 0.5}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "#1'", "d": 0.75, "slur_e": true, "g": ["#1'", "2'"]}, {"p": "7", "d": 0.25, "tie": true}, {"p": "7", "d": 1, "tie": true, "tied_from": true}]}, {"bar": 50, "notes": [{"p": "7", "d": 1, "tie": true, "tied_from": true}, {"p": "-", "d": 1}, {"p": "7", "d": 0.5, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3'", "d": 1, "slide": true}]}]]}, {"id": "sec-c2", "box": "C₂", "title": "副歌 C₂（结尾直接接桥段）", "ts": "03:05 – 03:48 · 第 51–63 小节", "rows": [[{"bar": 51, "notes": [{"p": "3'", "d": 1}, {"p": "3'", "d": 1}], "sig": "2/4"}, {"bar": 52, "notes": [{"p": "2'", "d": 1.5}, {"p": "3'", "d": 0.25, "slur_s": true}, {"p": "#1'", "d": 0.25, "tie": true, "slur_e": true}, {"p": "#1'", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}], "sig": "4/4"}], [{"bar": 53, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "7", "d": 0.75}, {"p": "0", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "7", "d": 0.25, "tie": true}]}], [{"bar": 54, "notes": [{"p": "7", "d": 0.25, "tied_from": true}, {"p": "6", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "#4", "d": 1}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "2", "d": 0.25}]}, {"bar": 55, "notes": [{"p": "2", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "3'", "d": 0.5, "slide": true}, {"p": "3'", "d": 0.75}, {"p": "2'", "d": 0.25, "tie": true}]}], [{"bar": 56, "notes": [{"p": "2'", "d": 1.5, "tied_from": true}, {"p": "3'", "d": 0.25, "slur_s": true}, {"p": "#1'", "d": 0.25, "tie": true, "slur_e": true}, {"p": "#1'", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}]}, {"bar": 57, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "7", "d": 0.75}, {"p": "0", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}]}], [{"bar": 58, "notes": [{"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}]}], [{"bar": 59, "notes": [{"p": "6", "d": 0.125}, {"p": "7", "d": 0.125}, {"p": "6", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.25}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.5}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.5}]}], [{"bar": 60, "notes": [{"p": "2", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.25}, {"p": "7", "d": 1}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.5}]}, {"bar": 61, "notes": [{"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "3'", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 1}, {"p": "0", "d": 0.5}, {"p": "6", "d": 0.25}, {"p": "#1'", "d": 0.25}]}], [{"bar": 62, "notes": [{"p": "2'", "d": 1}, {"p": "0", "d": 0.25}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25, "tie": true}, {"p": "#4", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "6", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}]}, {"bar": 63, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.5, "g": ["#1'", "2'"]}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 1, "tie": true}]}]]}, {"id": "sec-d", "box": "D", "title": "桥段 D（半音推进）", "ts": "03:48 – 04:18 · 第 64–72 小节", "rows": [[{"bar": 64, "notes": [{"p": "6", "d": 0.5, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "#5", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "#1'", "d": 0.75, "tie": true}]}, {"bar": 65, "notes": [{"p": "#1'", "d": 0.5, "tied_from": true}, {"p": "0", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "#5", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "#1'", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.75}]}], [{"bar": 66, "notes": [{"p": "#4", "d": 0.5}, {"p": "0", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.75}, {"p": "3", "d": 0.5}, {"p": "3", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "4", "d": 0.25, "tie": true}]}, {"bar": 67, "notes": [{"p": "4", "d": 1, "tied_from": true}, {"p": "4", "d": 0.5}, {"p": "#4", "d": 0.5}, {"p": "0", "d": 0.5}, {"p": "#5", "d": 1}, {"p": "#5", "d": 0.25}, {"p": "7", "d": 0.25}]}], [{"bar": 68, "notes": [{"p": "6", "d": 1, "g": ["6", "7"]}, {"p": "#5", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "#1'", "d": 0.75}, {"p": "#1'", "d": 0.75, "tie": true}]}, {"bar": 69, "notes": [{"p": "#1'", "d": 0.5, "tied_from": true}, {"p": "0", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "#5", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "#1'", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.75}]}], [{"bar": 70, "notes": [{"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "3", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.25, "g": ["6"]}, {"p": "6", "d": 0.75}, {"p": "3", "d": 0.25}, {"p": "3", "d": 0.5}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}]}], [{"bar": 71, "notes": [{"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "#1'", "d": 0.5, "tie": true}, {"p": "#1'", "d": 0.5, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "#1'", "d": 0.25}, {"p": "0", "d": 0.25}, {"p": "#1'", "d": 0.25, "slur_s": true}, {"p": "2'", "d": 0.25}, {"p": "#1'", "d": 0.125}, {"p": "2'", "d": 0.125}]}, {"bar": 72, "notes": [{"p": "#1'", "d": 0.25, "slur_e": true}, {"p": "7", "d": 0.75, "tie": true}, {"p": "7", "d": 1, "tied_from": true}, {"p": "-", "d": 1}, {"p": "-", "d": 1}]}]]}, {"id": "sec-c3", "box": "C₃", "title": "最终副歌 C₃（含全曲最高音，长音 6 收尾）", "ts": "04:19 – 05:09 · 第 73–87 小节", "rows": [[{"bar": 73, "notes": [{"p": "0", "d": 1}, {"p": "3'", "d": 1.5, "slide": true}, {"p": "3'", "d": 1.5}]}, {"bar": 74, "notes": [{"p": "2'", "d": 1.5}, {"p": "#1'", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}, {"p": "#1'", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}]}], [{"bar": 75, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "7", "d": 0.75}, {"p": "0", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "7", "d": 0.25, "tie": true}]}, {"bar": 76, "notes": [{"p": "7", "d": 0.25, "tied_from": true}, {"p": "6", "d": 1}, {"p": "#5", "d": 0.25}, {"p": "#4", "d": 1.5}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "2", "d": 0.25}]}], [{"bar": 77, "notes": [{"p": "2", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.5}, {"p": "7", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "3'", "d": 0.5, "slide": true}, {"p": "3'", "d": 0.75}, {"p": "2'", "d": 0.25, "tie": true}]}, {"bar": 78, "notes": [{"p": "2'", "d": 1.5, "tied_from": true}, {"p": "3'", "d": 0.25, "slur_s": true}, {"p": "#1'", "d": 0.25, "tie": true, "slur_e": true}, {"p": "#1'", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}]}], [{"bar": 79, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.25}, {"p": "7", "d": 0.75}, {"p": "0", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}]}], [{"bar": 80, "notes": [{"p": "6", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.5}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "0", "d": 0.25}, {"p": "3", "d": 0.25}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "#5", "d": 0.25}, {"p": "6", "d": 0.25}]}], [{"bar": 81, "notes": [{"p": "6", "d": 0.125}, {"p": "7", "d": 0.125}, {"p": "6", "d": 0.5}, {"p": "6", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.25}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.5}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.5}]}], [{"bar": 82, "notes": [{"p": "2", "d": 0.5}, {"p": "#4", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.25}, {"p": "7", "d": 1}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.5}]}, {"bar": 83, "notes": [{"p": "#1'", "d": 0.5}, {"p": "2'", "d": 0.25}, {"p": "3'", "d": 0.5}, {"p": "#4'", "d": 0.5}, {"p": "#1'", "d": 0.5}, {"p": "7", "d": 0.25}, {"p": "#1'", "d": 0.5}, {"p": "0", "d": 0.5}, {"p": "3", "d": 0.25}, {"p": "#1'", "d": 0.25}]}], [{"bar": 84, "notes": [{"p": "2'", "d": 1}, {"p": "0", "d": 0.25}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25}, {"p": "#4", "d": 0.25, "tie": true}, {"p": "#4", "d": 1, "tied_from": true}, {"p": "0", "d": 0.5}, {"p": "6", "d": 0.25}, {"p": "#1'", "d": 0.25, "tie": true}]}, {"bar": 85, "notes": [{"p": "#1'", "d": 1, "tie": true, "tied_from": true}, {"p": "#1'", "d": 0.25, "tied_from": true}, {"p": "#1'", "d": 0.25}, {"p": "2'", "d": 0.5}, {"p": "#1'", "d": 0.5, "g": ["#1'", "2'"]}, {"p": "7", "d": 0.25}, {"p": "6", "d": 0.25}, {"p": "6", "d": 0.5}, {"p": "#5", "d": 0.5}]}], [{"bar": 86, "notes": [{"p": "#5", "d": 0.25}, {"p": "7", "d": 0.5}, {"p": "6", "d": 0.25, "tie": true, "g": ["6", "7"]}, {"p": "6", "d": 1, "tie": true, "tied_from": true}, {"p": "-", "d": 1}, {"p": "-", "d": 1}]}, {"bar": 87, "notes": [{"p": "6", "d": 1, "tied_from": true}, {"p": "-", "d": 1}, {"p": "-", "d": 1}, {"p": "-", "d": 1}]}]]}];
+const ALL_HOLES = ['LT','RT','L4','L3','L2','L1','LS','R1','R2','R3','R4','RS'];
+
+// Exact 青花瓷-style green 12-hole ocarina hole coordinates in 66x48 viewBox
+const HOLE_COORDS = {
+  // Left hand, from the wide end toward the center: index, middle, ring, little
+  L1: { cx: 11.4, cy: 25.0, r: 2.75 },
+  L2: { cx: 17.0, cy: 22.2, r: 2.75 },
+  L3: { cx: 23.0, cy: 19.6, r: 2.65 },
+  L4: { cx: 29.2, cy: 17.4, r: 2.55 },
+  LS: { cx: 19.5, cy: 28.0, r: 1.55 },
+  // Right hand (center -> tapered upper-right tip)
+  R1: { cx: 37.3, cy: 15.4, r: 2.70 },
+  R2: { cx: 43.4, cy: 13.6, r: 2.58 },
+  R3: { cx: 49.1, cy: 11.7, r: 2.32 },
+  R4: { cx: 54.4, cy: 9.8,  r: 2.02 },
+  RS: { cx: 39.9, cy: 9.9, r: 1.55 },
+  // Back thumb holes cleanly below mouthpiece
+  LT: { cx: 16.5, cy: 42.5, r: 2.65 },
+  RT: { cx: 34.8, cy: 42.5, r: 2.65 }
+};
+
+let gradId = 0;
+function ocarinaInnerSVG(noteKey, x = 0, y = 0, w = 52, h = 38) {
+  const info = NOTE_DB[noteKey];
+  if (!info) return '';
+  const closed = new Set(info.closed);
+  const gid = 'og' + (++gradId);
+  const sx = w / 66, sy = h / 48;
+  const holes = ALL_HOLES.map(k => {
+    const c = HOLE_COORDS[k];
+    const isC = closed.has(k);
+    const fill = isC ? '#111418' : '#ffffff';
+    const stroke = isC ? '#111418' : '#2d451e';
+    const sw = (k === 'LS' || k === 'RS') ? '1.15' : '1.35';
+    return `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }).join('');
+
+  return `
+    <g class="oc-diagram" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sx.toFixed(4)},${sy.toFixed(4)})">
+      <defs>
+        <linearGradient id="${gid}" x1="10%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stop-color="#c9ec91"/>
+          <stop offset="55%" stop-color="#a2d965"/>
+          <stop offset="100%" stop-color="#7ec045"/>
+        </linearGradient>
+      </defs>
+      <!-- Classic sweet-potato ocarina silhouette matching 青花瓷 -->
+      <path d="M 6.2 25.6
+               C 4.8 17.5, 13.0 12.6, 24.2 10.6
+               C 35.6 8.5, 50.6 4.8, 59.8 5.1
+               C 62.5 5.2, 62.6 8.6, 59.5 11.9
+               C 54.4 17.2, 43.8 24.0, 32.6 28.4
+               L 28.4 36.8
+               C 27.6 38.4, 24.2 38.3, 23.4 36.5
+               L 21.4 31.4
+               C 13.2 33.2, 7.2 31.4, 6.2 25.6 Z"
+            fill="url(#${gid})" stroke="#395c23" stroke-width="1.3" stroke-linejoin="round"/>
+      <!-- Soft gloss arc -->
+      <path d="M 11.5 18.2 C 20.0 13.8, 37.0 9.6, 54.5 7.2"
+            fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.4" stroke-linecap="round"/>
+      ${holes}
+    </g>
+  `;
+}
+
+function standaloneOcarinaSVG(noteKey) {
+  return `<svg viewBox="0 0 66 48" xmlns="http://www.w3.org/2000/svg">${ocarinaInnerSVG(noteKey, 0, 0, 66, 48)}</svg>`;
+}
+
+// =============================================================================
+// SVG Row Layout Engine with True Continuous Rhythm Beams, Ties & Lyrics
+// =============================================================================
+const SVG_W = 1240;
+const OC_W = 80, OC_H = 58.2;
+const Y_OC = 3;
+const Y_TIE = 66;
+const Y_HI_DOT = 77;
+const Y_NUM = 99;
+const Y_UL1 = 107;
+const Y_UL2 = 112.5;
+const Y_UL3 = 118;
+const Y_LO_DOT_0 = 109; // no underline
+const Y_LO_DOT_1 = 115; // 1 underline
+const Y_LO_DOT_2 = 120.5; // 2 underlines
+const Y_MOV = 132;
+const Y_LYR1 = 149;
+const Y_LYR2 = 171;
+
+let playNodes = [];
+
+function tokenWeight(tok) {
+  // Visual spacing weight so ocarina diagrams NEVER collide!
+  const isNote = (tok.p !== '0' && tok.p !== '-');
+  if (!isNote) return tok.d >= 1.0 ? 0.68 : 0.56;
+  const sharpExtra = tok.p.startsWith('#') ? 0.14 : 0;
+  const lyrLen = Math.max((tok.l1 || '').length, (tok.l2 || '').length);
+  const lyrExtra = lyrLen >= 3 ? 0.18 : (lyrLen >= 2 ? 0.08 : 0);
+  const extra = sharpExtra * 0.5 + (tok.g ? 0.06 + 0.16 * tok.g.length : 0) + (tok.slide ? 0.2 : 0);
+  if (tok.d >= 1.5) return 1.08 + extra;
+  if (tok.d >= 1.0) return 1.02 + extra;
+  if (tok.d >= 0.75) return 1.00 + extra;
+  if (tok.d >= 0.5) return 0.96 + extra;
+  return 0.93 + extra;
+}
+
+const SIG_W = 24; // room for a 2/4 or 4/4 change at the start of a bar
+const LAST_BAR = Math.max(...SECTIONS.flatMap(s => s.rows.flat().map(m => m.bar)));
+
+function renderRowSVG(sec, row, isFirstRowOfSec, hasTwoLyricRows) {
+  const svgH = hasTwoLyricRows ? 184 : 142;
+  const leftPad = isFirstRowOfSec ? 38 : 14;
+  const rightPad = 14;
+  const barGap = 16; // space around each barline
+
+  // Compute total weight
+  let totalW = 0;
+  const nBars = row.length;
+  row.forEach(m => {
+    m.notes.forEach(tok => { totalW += tokenWeight(tok); });
+  });
+
+  // Natural width vs available width (don't stretch single-measure rows awkwardly across 1240px)
+  const sigW = row.filter(m => m.sig).length * SIG_W;
+  const minUnit = 62;
+  const maxUnit = 98;
+  const availW = SVG_W - leftPad - rightPad - nBars * barGap - sigW;
+  const unit = Math.min(maxUnit, Math.max(minUnit, availW / totalW));
+  const actualSvgW = Math.max(SVG_W, Math.ceil(leftPad + rightPad + nBars * barGap + sigW + totalW * unit));
+
+  let svgParts = [];
+
+  // Section box [A] / [B] / [C] / [D] at left of first row
+  if (isFirstRowOfSec) {
+    svgParts.push(`
+      <g>
+        <rect x="2" y="${Y_NUM - 22}" width="27" height="27" fill="#fff" stroke="#181818" stroke-width="1.5"/>
+        <text x="15.5" y="${Y_NUM - 2}" text-anchor="middle" font-size="${sec.box.length > 1 ? 16 : 18}" font-weight="700" fill="#111">${sec.box}</text>
+      </g>
+    `);
+  }
+
+  let cx = leftPad;
+  const placedNotes = []; // for ties/slurs across row
+
+  row.forEach((m, mIdx) => {
+    svgParts.push(`<text x="${(cx - barGap / 2 + (mIdx ? 0 : 3)).toFixed(1)}" y="${Y_NUM + 23}" text-anchor="middle" font-size="10" fill="#8a94a1">${m.bar || ''}</text>`);
+    if (m.sig) {
+      const [top, bottom] = m.sig.split('/');
+      const sx = cx + SIG_W / 2 - 2;
+      svgParts.push(`<g font-family="Georgia, serif" font-size="14" font-weight="700" fill="#111" text-anchor="middle"><text x="${sx}" y="${Y_NUM - 9}">${top}</text><line x1="${sx - 6}" x2="${sx + 6}" y1="${Y_NUM - 6}" y2="${Y_NUM - 6}" stroke="#111" stroke-width="1.3"/><text x="${sx}" y="${Y_NUM + 6}">${bottom}</text></g>`);
+      cx += SIG_W;
+    }
+    const mTokens = [];
+    let beatPos = 0;
+
+    m.notes.forEach((tok, tIdx) => {
+      const w = tokenWeight(tok) * unit;
+      const centerX = cx + w / 2;
+      const startBeat = beatPos;
+      beatPos += tok.d;
+      const ulCount = tok.d <= 0.125 ? 3 : (tok.d <= 0.25 ? 2 : (tok.d <= 0.75 ? 1 : 0));
+      const isDot = (tok.d === 1.5 || tok.d === 0.75);
+      const isSound = (tok.p !== '0' && tok.p !== '-');
+      const info = isSound ? NOTE_DB[tok.p] : null;
+      const nodeId = `n_${sec.id}_${m.bar}_${tIdx}`;
+
+      const item = { tok, cx: centerX, x0: cx, w, startBeat, endBeat: beatPos, ulCount, isDot, isSound, info, nodeId };
+      mTokens.push(item);
+      placedNotes.push(item);
+
+      // Build note SVG group
+      let g = `<g class="note-hit${info && info.sharp ? ' is-sharp' : ''}" id="${nodeId}" data-note="${tok.p}" data-sec="${sec.id}" data-dur="${tok.d}"${tok.tied_from ? ' data-tied="1"' : ''}${tok.g ? ` data-grace="${tok.g.join(',')}"` : ''}${tok.slide ? ' data-slide="1"' : ''}>`;
+      g += `<rect class="hit-bg" x="${(cx+1).toFixed(1)}" y="1" width="${(w-2).toFixed(1)}" height="${svgH - 4}" rx="5"/>`;
+
+      // Ocarina diagram above sounding notes ONLY (matches 青花瓷: blank above 0 and -)
+      if (isSound) {
+        const ocW = Math.min(OC_W, unit * 0.93 - 2); // one size per row
+        const ocH = ocW * (48 / 66);
+        const ocX = centerX - ocW / 2;
+        const ocY = Y_OC + (OC_H - ocH) / 2;
+        const oc = ocarinaInnerSVG(tok.p, ocX, ocY, ocW, ocH);
+        g += tok.tied_from ? `<g opacity="0.38">${oc}</g>` : oc; // held, not tongued again
+      }
+
+      // Jianpu numeral + accidental + octave dot + augmentation dot
+      if (tok.p === '-') {
+        g += `<text x="${centerX.toFixed(1)}" y="${Y_NUM - 3}" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#181818">—</text>`;
+      } else if (tok.p === '0') {
+        g += `<text x="${centerX.toFixed(1)}" y="${Y_NUM}" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#181818">0</text>`;
+        if (isDot) g += `<circle cx="${(centerX + 12.5).toFixed(1)}" cy="${Y_NUM - 4.5}" r="2.4" fill="#111"/>`;
+      } else {
+        const numX = info.sharp ? centerX + 3.5 : centerX;
+        if (info.sharp) {
+          g += `<text class="jp-acc" x="${(numX - 13).toFixed(1)}" y="${Y_NUM - 7}" text-anchor="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="700" fill="#181818">#</text>`;
+        }
+        g += `<text class="jp-text" x="${numX.toFixed(1)}" y="${Y_NUM}" text-anchor="middle" font-family="Georgia, serif" font-size="24.5" font-weight="700" fill="#111">${info.digit}</text>`;
+        if (isDot) {
+          g += `<circle cx="${(numX + 12.5).toFixed(1)}" cy="${Y_NUM - 4.5}" r="2.4" fill="#111"/>`;
+        }
+        if (info.oct === 1) {
+          g += `<circle cx="${numX.toFixed(1)}" cy="${Y_HI_DOT}" r="2.4" fill="#111"/>`;
+        } else if (info.oct === -1) {
+          const dy = ulCount === 2 ? Y_LO_DOT_2 : (ulCount === 1 ? Y_LO_DOT_1 : Y_LO_DOT_0);
+          g += `<circle cx="${numX.toFixed(1)}" cy="${dy}" r="2.4" fill="#111"/>`;
+        }
+        const leftX = numX - (info.sharp ? 19 : 10);
+        if (tok.g) {
+          // Grace notes: small numbers with two underlines, joined to the main note
+          const gx0 = leftX - 3 - tok.g.length * 13;
+          tok.g.forEach((k, gi) => {
+            const gInfo = NOTE_DB[k], gx = gx0 + gi * 13 + (gInfo.sharp ? 8 : 5);
+            if (gInfo.sharp) g += `<text x="${(gx - 6).toFixed(1)}" y="${Y_NUM - 14}" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" fill="#333">#</text>`;
+            g += `<text x="${gx.toFixed(1)}" y="${Y_NUM - 10}" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#333">${gInfo.digit}</text>`;
+            if (gInfo.oct === 1) g += `<circle cx="${gx.toFixed(1)}" cy="${Y_NUM - 22.5}" r="1.4" fill="#333"/>`;
+          });
+          const gEnd = gx0 + tok.g.length * 13 - 1;
+          [7, 4.6].forEach(dy => { g += `<line x1="${gx0.toFixed(1)}" x2="${gEnd.toFixed(1)}" y1="${Y_NUM - dy}" y2="${Y_NUM - dy}" stroke="#333" stroke-width="1"/>`; });
+          g += `<path d="M ${(gx0 + 4).toFixed(1)} ${Y_NUM - 2} Q ${((gx0 + numX) / 2).toFixed(1)} ${Y_NUM + 6} ${(numX - 5).toFixed(1)} ${Y_NUM + 1.5}" fill="none" stroke="#333" stroke-width="1"/>`;
+        }
+        if (tok.slide) {
+          const ex = leftX - 1, ey = Y_NUM - 13;
+          g += `<path d="M ${(ex - 13).toFixed(1)} ${Y_NUM + 1} L ${ex.toFixed(1)} ${ey} M ${(ex - 6).toFixed(1)} ${ey + 0.5} L ${ex.toFixed(1)} ${ey} L ${(ex - 0.8).toFixed(1)} ${ey + 6.5}" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        }
+        // Movable-do toggle helper
+        g += `<text class="mov-text" x="${centerX.toFixed(1)}" y="${Y_MOV}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2f7d32">${info.movable}</text>`;
+      }
+
+      // Lyrics rows (aligned directly under note like 青花瓷)
+      if (tok.l1) {
+        g += `<text class="lyr-text" x="${centerX.toFixed(1)}" y="${Y_LYR1}" text-anchor="middle" font-size="15.5" fill="#1f242c">${tok.l1}</text>`;
+      }
+      if (hasTwoLyricRows && tok.l2) {
+        g += `<text class="lyr-text" x="${centerX.toFixed(1)}" y="${Y_LYR2}" text-anchor="middle" font-size="15.5" fill="#3a4350">${tok.l2}</text>`;
+      }
+
+      g += `</g>`;
+      svgParts.push(g);
+      cx += w;
+    });
+
+    // Draw continuous rhythm underlines grouped within each 1-beat or 2-beat span (clean Jianpu beaming!)
+    function drawBeamLevel(level, yPos) {
+      let run = [];
+      function flush() {
+        if (!run.length) return;
+        const x1 = run[0].cx - 12;
+        const x2 = run[run.length - 1].cx + 12;
+        svgParts.push(`<line x1="${x1.toFixed(1)}" y1="${yPos}" x2="${x2.toFixed(1)}" y2="${yPos}" stroke="#111" stroke-width="1.8" stroke-linecap="square"/>`);
+        run = [];
+      }
+      mTokens.forEach((it, idx) => {
+        if (it.ulCount >= level) {
+          // One beam group per beat, so every beat is easy to see
+          const prev = run[run.length - 1];
+          if (prev && Math.floor(prev.startBeat + 1e-6) !== Math.floor(it.startBeat + 1e-6)) flush();
+          run.push(it);
+        } else {
+          flush();
+        }
+      });
+      flush();
+    }
+    drawBeamLevel(1, Y_UL1);
+    drawBeamLevel(2, Y_UL2);
+    drawBeamLevel(3, Y_UL3);
+
+    // Draw barline at end of measure
+    const barX = cx + barGap / 2;
+    const isFinalBar = (m.bar === LAST_BAR);
+    if (isFinalBar) {
+      svgParts.push(`<line x1="${(barX - 2.5).toFixed(1)}" y1="${Y_NUM - 20}" x2="${(barX - 2.5).toFixed(1)}" y2="${Y_NUM + 10}" stroke="#111" stroke-width="1.3"/>`);
+      svgParts.push(`<line x1="${(barX + 1.5).toFixed(1)}" y1="${Y_NUM - 20}" x2="${(barX + 1.5).toFixed(1)}" y2="${Y_NUM + 10}" stroke="#111" stroke-width="3.0"/>`);
+    } else {
+      svgParts.push(`<line x1="${barX.toFixed(1)}" y1="${Y_NUM - 20}" x2="${barX.toFixed(1)}" y2="${Y_NUM + 10}" stroke="#111" stroke-width="1.35"/>`);
+    }
+    cx += barGap;
+  });
+
+  // Draw ties and slurs cleanly above the Jianpu numbers (just like 青花瓷!)
+  for (let i = 0; i < placedNotes.length; i++) {
+    const a = placedNotes[i];
+    if (a.tok.tie) {
+      // Tie to next note in same row if it has tied_from, else short trailing tie
+      let n = i + 1;
+      while (n < placedNotes.length && placedNotes[n].tok.p === '-') n++; // reach over sustain dashes
+      if (n < placedNotes.length && placedNotes[n].tok.tied_from) {
+        const b = placedNotes[n];
+        const mid = (a.cx + b.cx) / 2;
+        svgParts.push(`<path d="M ${(a.cx+3).toFixed(1)} ${Y_TIE+5} Q ${mid.toFixed(1)} ${Y_TIE-3} ${(b.cx-3).toFixed(1)} ${Y_TIE+5}" fill="none" stroke="#111" stroke-width="1.35"/>`);
+      } else {
+        svgParts.push(`<path d="M ${(a.cx+4).toFixed(1)} ${Y_TIE+5} Q ${(a.cx+15).toFixed(1)} ${Y_TIE-2} ${(a.cx+23).toFixed(1)} ${Y_TIE+5}" fill="none" stroke="#111" stroke-width="1.3"/>`);
+      }
+    }
+    if (a.tok.tied_from && i === 0) {
+      // Tie arriving from the previous row
+      svgParts.push(`<path d="M ${(a.cx-23).toFixed(1)} ${Y_TIE+5} Q ${(a.cx-15).toFixed(1)} ${Y_TIE-2} ${(a.cx-4).toFixed(1)} ${Y_TIE+5}" fill="none" stroke="#111" stroke-width="1.3"/>`);
+    }
+    if (a.tok.slur_s) {
+      for (let j = i + 1; j < placedNotes.length; j++) {
+        if (placedNotes[j].tok.slur_e) {
+          const b = placedNotes[j];
+          const mid = (a.cx + b.cx) / 2;
+          svgParts.push(`<path d="M ${(a.cx).toFixed(1)} ${Y_TIE+5} Q ${mid.toFixed(1)} ${Y_TIE-3} ${(b.cx).toFixed(1)} ${Y_TIE+5}" fill="none" stroke="#111" stroke-width="1.35"/>`);
+          break;
+        }
+      }
+      if (!placedNotes.slice(i + 1).some(q => q.tok.slur_e)) {
+        const last = placedNotes[placedNotes.length - 1];
+        svgParts.push(`<path d="M ${(a.cx).toFixed(1)} ${Y_TIE+5} Q ${((a.cx + last.cx) / 2 + 8).toFixed(1)} ${Y_TIE-3} ${(last.cx + 18).toFixed(1)} ${Y_TIE+3}" fill="none" stroke="#111" stroke-width="1.35"/>`);
+      }
+    }
+  }
+
+  return `<svg viewBox="0 0 ${actualSvgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">${svgParts.join('')}</svg>`;
+}
+
+function renderAll() {
+  const root = document.getElementById('score-root');
+  root.innerHTML = '';
+  playNodes = [];
+
+  SECTIONS.forEach(sec => {
+    const block = document.createElement('section');
+    block.className = 'sec-block';
+    block.id = sec.id;
+
+    const meta = document.createElement('div');
+    meta.className = 'sec-meta';
+    meta.innerHTML = `
+      <div class="sec-meta-left">
+        <strong>${sec.title}</strong>
+        <span class="ts-pill">${sec.ts}</span>
+      </div>
+      <button class="btn sec-play-btn" data-play="${sec.id}">▶ 试听 ${sec.box} 段</button>
+    `;
+    block.appendChild(meta);
+
+    const hasTwo = sec.rows.some(r => r.some(m => m.notes.some(t => t.l2)));
+    sec.rows.forEach((row, rIdx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'score-svg-row';
+      wrap.innerHTML = renderRowSVG(sec, row, rIdx === 0, hasTwo);
+      block.appendChild(wrap);
+    });
+    root.appendChild(block);
+  });
+
+  // Collect interactive SVG note nodes
+  document.querySelectorAll('.note-hit').forEach(el => {
+    const p = el.dataset.note;
+    const d = parseFloat(el.dataset.dur);
+    const secId = el.dataset.sec;
+    playNodes.push({ el, p, d, secId, tied: el.dataset.tied === '1', grace: (el.dataset.grace || '').split(',').filter(Boolean), slide: el.dataset.slide === '1' });
+    if (NOTE_DB[p]) {
+      el.addEventListener('mouseenter', () => showHUD(p));
+      el.addEventListener('click', () => {
+        showHUD(p);
+        playTone(NOTE_DB[p].freq, Math.max(0.32, d * 0.65));
+        el.classList.add('playing');
+        setTimeout(() => el.classList.remove('playing'), 380);
+      });
+    }
+  });
+
+  // Render 15-note fingering grid
+  const order = ['6.','7.','1','#1','2','3','4','#4','#5','6','7',"#1'","2'","3'","#4'"];
+  const grid = document.getElementById('ref-grid');
+  grid.innerHTML = '';
+  order.forEach(k => {
+    const info = NOTE_DB[k];
+    const card = document.createElement('div');
+    card.className = 'ref-card' + (info.sharp ? ' sharp-card' : '');
+    const disp = (info.sharp ? '#' : '') + info.digit + (info.oct === 1 ? "'" : (info.oct === -1 ? '.' : ''));
+    card.innerHTML = `
+      <div class="ref-card-jp">${disp}</div>
+      <div class="ref-card-pitch">${info.pitch}</div>
+      ${standaloneOcarinaSVG(k)}
+      <div class="ref-card-mov">首调 ${info.movable}</div>
+    `;
+    card.addEventListener('mouseenter', () => showHUD(k));
+    card.addEventListener('click', () => { showHUD(k); playTone(info.freq, 0.7); });
+    grid.appendChild(card);
+  });
+}
+
+function showHUD(noteKey) {
+  const info = NOTE_DB[noteKey];
+  if (!info) return;
+  document.getElementById('hud-oc').innerHTML = standaloneOcarinaSVG(noteKey);
+  document.getElementById('hud-name').textContent = `${noteKey}（${info.pitch}）`;
+  document.getElementById('hud-mov').textContent = info.movableText;
+  document.getElementById('hud-desc').textContent = info.desc;
+}
+
+// Web Audio warm ocarina synth
+let ctx = null;
+const voices = new Set(); // sounding tones, so Stop can silence long notes at once
+function playTone(freq, dur, slideFrom) {
+  try {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator();
+    o1.type = 'sine'; o1.frequency.setValueAtTime(slideFrom || freq, now);
+    o2.type = 'triangle'; o2.frequency.setValueAtTime((slideFrom || freq) * 2, now);
+    if (slideFrom) {
+      o1.frequency.exponentialRampToValueAtTime(freq, now + 0.16);
+      o2.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.16);
+    }
+    lfo.frequency.setValueAtTime(5.1, now);
+    const lfoG = ctx.createGain(); lfoG.gain.setValueAtTime(freq * 0.004, now);
+    lfo.connect(lfoG); lfoG.connect(o1.frequency);
+    const g1 = ctx.createGain(), g2 = ctx.createGain(), master = ctx.createGain();
+    g1.gain.value = 0.24; g2.gain.value = 0.02;
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.linearRampToValueAtTime(1.0, now + 0.045);
+    master.gain.setValueAtTime(0.92, now + Math.max(0.06, dur - 0.08));
+    master.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.05);
+    o1.connect(g1); o2.connect(g2); g1.connect(master); g2.connect(master); master.connect(ctx.destination);
+    voices.add(master); o1.onended = () => voices.delete(master);
+    o1.start(now); o2.start(now); lfo.start(now);
+    o1.stop(now + dur + 0.07); o2.stop(now + dur + 0.07); lfo.stop(now + dur + 0.07);
+  } catch (e) {}
+}
+
+let timer = null, playing = false, activeEl = null;
+function stopPlay() {
+  playing = false;
+  voices.forEach(v => { v.gain.cancelScheduledValues(ctx.currentTime); v.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03); });
+  voices.clear();
+  if (timer) { clearTimeout(timer); timer = null; }
+  if (activeEl) { activeEl.classList.remove('playing'); activeEl = null; }
+  document.getElementById('btn-stop').style.display = 'none';
+  document.getElementById('btn-play-all').textContent = '▶ 整曲试听';
+}
+
+function startPlay(secId = null) {
+  stopPlay();
+  const list = secId ? playNodes.filter(x => x.secId === secId) : playNodes;
+  if (!list.length) return;
+  playing = true;
+  document.getElementById('btn-stop').style.display = 'inline-flex';
+  document.getElementById('btn-play-all').textContent = '▶ 播放中…';
+  const GRACE_SEC = 0.085;
+  const held = i => i < list.length && (list[i].p === '-' || list[i].tied);
+  let idx = 0, due = performance.now();
+  function next() {
+    if (!playing || idx >= list.length) { stopPlay(); return; }
+    const secPerBeat = 60 / (Number(document.getElementById('bpm-slider').value) || 70);
+    const i = idx++, item = list[i];
+    if (activeEl) activeEl.classList.remove('playing');
+    item.el.classList.add('playing');
+    activeEl = item.el;
+    // Dashes and tied notes only move the highlight; the tone started earlier keeps sounding
+    if (NOTE_DB[item.p] && (i === 0 || !held(i))) {
+      let beats = item.d;
+      for (let j = i + 1; held(j); j++) beats += list[j].d;
+      showHUD(item.p);
+      const lead = item.grace.length * GRACE_SEC, freq = NOTE_DB[item.p].freq;
+      const len = Math.max(0.12, beats * secPerBeat * 0.94 - lead);
+      item.grace.forEach((k, gi) => setTimeout(() => { if (playing) playTone(NOTE_DB[k].freq, GRACE_SEC); }, gi * GRACE_SEC * 1000));
+      const main = () => { if (playing) playTone(freq, len, item.slide ? freq * 0.75 : 0); };
+      if (lead) setTimeout(main, lead * 1000); else main();
+    }
+    due += item.d * secPerBeat * 1000;
+    timer = setTimeout(next, Math.max(0, due - performance.now()));
+  }
+  next();
+}
+
+renderAll();
+showHUD('#4');
+
+document.getElementById('bpm-slider').addEventListener('input', e => {
+  document.getElementById('bpm-val').textContent = e.target.value;
+});
+document.getElementById('btn-play-all').addEventListener('click', () => startPlay(null));
+document.getElementById('btn-stop').addEventListener('click', stopPlay);
+document.getElementById('btn-print').addEventListener('click', () => { stopPlay(); window.print(); });
+document.getElementById('hud-close').addEventListener('click', () => {
+  document.body.classList.add('hide-hud');
+  document.getElementById('t-hud').classList.remove('active');
+});
+
+[
+  ['t-diag', 'hide-diagrams', true],
+  ['t-sharp', 'highlight-sharps', false],
+  ['t-mov', 'show-movable', false],
+  ['t-hud', 'hide-hud', true],
+].forEach(([id, cls, inv]) => {
+  document.getElementById(id).addEventListener('click', e => {
+    const on = e.currentTarget.classList.toggle('active');
+    document.body.classList.toggle(cls, inv ? !on : on);
+  });
+});
+
+document.addEventListener('click', e => {
+  const pBtn = e.target.closest('[data-play]');
+  if (pBtn) { startPlay(pBtn.dataset.play); return; }
+  const jBtn = e.target.closest('[data-jump]');
+  if (jBtn) {
+    const el = document.getElementById(jBtn.dataset.jump);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+</script>
+</body>
+</html>
