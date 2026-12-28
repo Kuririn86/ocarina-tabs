@@ -248,13 +248,15 @@
     .ref-grid { grid-template-columns: repeat(4, 1fr); }
     .sheet { padding: 20px 16px 28px; }
   }
+  @media screen and (max-width: 1000px) {
+    .header { grid-template-columns: 1fr; }
+    .h-center { order: -1; }
+    .h-right { align-items: flex-start; }
+  }
   /* Phones: keep notes readable and let each row scroll sideways */
   @media screen and (max-width: 700px) {
     .toolbar { position: static; }
-    .header { grid-template-columns: 1fr; }
-    .h-center { order: -1; }
     .title { font-size: 28px; }
-    .h-right { align-items: flex-start; }
     .score-svg-row svg { width: 860px; }
     .ref-grid { grid-template-columns: repeat(2, 1fr); }
     .sec-meta { flex-wrap: wrap; row-gap: 6px; }
