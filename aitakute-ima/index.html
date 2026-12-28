@@ -266,6 +266,12 @@
     .hud-main { white-space: nowrap; }
     .hud-desc { font-size: 11px; line-height: 1.35; }
     .hud-x { flex: none; margin-left: auto; }
+    /* The toolbar scrolls away on phones, so pause and stop float while playing */
+    .toolbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #btn-pause, #btn-stop { position: fixed; z-index: 121; bottom: 82px; min-height: 42px; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,0.22); }
+    #btn-pause { right: 92px; }
+    #btn-stop { right: 10px; }
+    body.hide-hud #btn-pause, body.hide-hud #btn-stop { bottom: 14px; }
   }
 
   /* Print / Static Image Mode */
@@ -294,7 +300,8 @@
 <header class="toolbar">
   <div class="tb-group">
     <span class="pill">🎵 12孔 AC 陶笛指法谱（视频实录校对）</span>
-    <button class="btn primary" id="btn-play-all">▶ 整曲试听</button>
+    <button class="btn primary" id="btn-play-all" title="空格键：播放 / 暂停 / 继续">▶ 整曲试听</button>
+    <button class="btn" id="btn-pause" style="display:none;" title="空格键：暂停 / 继续">❚❚ 暂停</button>
     <button class="btn danger" id="btn-stop" style="display:none;">■ 停止</button>
     <label class="bpm-box">
       速度 <input type="range" id="bpm-slider" min="52" max="90" value="70" />
@@ -748,7 +755,7 @@ function renderAll() {
         showHUD(p);
         playTone(NOTE_DB[p].freq, Math.max(0.32, d * 0.65));
         el.classList.add('playing');
-        setTimeout(() => el.classList.remove('playing'), 380);
+        setTimeout(() => { if (el !== activeEl) el.classList.remove('playing'); }, 380);
       });
     }
   });
@@ -784,14 +791,17 @@ function showHUD(noteKey) {
 }
 
 // Web Audio warm ocarina synth
-let ctx = null;
+// Score playback and tapped notes have separate outputs, so a paused score stays frozen while notes are tried out
+let ctx = null, bus = null, tapCtx = null;
+const newAudio = () => new (window.AudioContext || window.webkitAudioContext)();
 const voices = new Set(); // sounding tones, so Stop can silence long notes at once
-function playTone(freq, dur, slideFrom) {
+function playTone(freq, dur, slideFrom, fromScore) {
   try {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    const now = ctx.currentTime;
-    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator();
+    if (!fromScore && !tapCtx) tapCtx = newAudio();
+    const ac = fromScore ? ctx : tapCtx;
+    if (ac.state !== 'running') ac.resume();
+    const now = ac.currentTime;
+    const o1 = ac.createOscillator(), o2 = ac.createOscillator(), lfo = ac.createOscillator();
     o1.type = 'sine'; o1.frequency.setValueAtTime(slideFrom || freq, now);
     o2.type = 'triangle'; o2.frequency.setValueAtTime((slideFrom || freq) * 2, now);
     if (slideFrom) {
@@ -799,29 +809,77 @@ function playTone(freq, dur, slideFrom) {
       o2.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.16);
     }
     lfo.frequency.setValueAtTime(5.1, now);
-    const lfoG = ctx.createGain(); lfoG.gain.setValueAtTime(freq * 0.004, now);
+    const lfoG = ac.createGain(); lfoG.gain.setValueAtTime(freq * 0.004, now);
     lfo.connect(lfoG); lfoG.connect(o1.frequency);
-    const g1 = ctx.createGain(), g2 = ctx.createGain(), master = ctx.createGain();
+    const g1 = ac.createGain(), g2 = ac.createGain(), master = ac.createGain();
     g1.gain.value = 0.24; g2.gain.value = 0.02;
     master.gain.setValueAtTime(0.0001, now);
     master.gain.linearRampToValueAtTime(1.0, now + 0.045);
     master.gain.setValueAtTime(0.92, now + Math.max(0.06, dur - 0.08));
     master.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.05);
-    o1.connect(g1); o2.connect(g2); g1.connect(master); g2.connect(master); master.connect(ctx.destination);
+    o1.connect(g1); o2.connect(g2); g1.connect(master); g2.connect(master); master.connect(fromScore ? bus : ac.destination);
     voices.add(master); o1.onended = () => voices.delete(master);
     o1.start(now); o2.start(now); lfo.start(now);
     o1.stop(now + dur + 0.07); o2.stop(now + dur + 0.07); lfo.stop(now + dur + 0.07);
   } catch (e) {}
 }
 
-let timer = null, playing = false, activeEl = null;
+let playing = false, paused = false, activeEl = null;
+let jobs = [], due = 0, pausedAt = 0, freezeTimer = null;
+
+// Run a playback step at a given time; pausing keeps the steps and shifts them on resume
+function later(fn, at) {
+  const job = { fn, at };
+  job.id = setTimeout(() => { jobs.splice(jobs.indexOf(job), 1); fn(); }, Math.max(0, at - performance.now()));
+  jobs.push(job);
+}
+
+function openScoreAudio() {
+  try {
+    if (!ctx) { ctx = newAudio(); bus = ctx.createGain(); bus.connect(ctx.destination); }
+    if (ctx.state !== 'running') ctx.resume();
+    bus.gain.cancelScheduledValues(ctx.currentTime);
+    bus.gain.setTargetAtTime(1, ctx.currentTime, 0.008);
+  } catch (e) {}
+}
+
+function togglePause() {
+  if (!playing) return;
+  paused = !paused;
+  if (paused) {
+    pausedAt = performance.now();
+    jobs.forEach(j => clearTimeout(j.id));
+    if (ctx) {
+      bus.gain.cancelScheduledValues(ctx.currentTime);
+      bus.gain.setTargetAtTime(0, ctx.currentTime, 0.008);
+      freezeTimer = setTimeout(() => ctx.suspend(), 50);
+    }
+  } else {
+    clearTimeout(freezeTimer);
+    openScoreAudio();
+    const shift = performance.now() - pausedAt, waiting = jobs;
+    due += shift;
+    jobs = [];
+    waiting.forEach(j => later(j.fn, j.at + shift));
+  }
+  document.getElementById('btn-pause').textContent = paused ? '▶ 继续' : '❚❚ 暂停';
+  document.getElementById('btn-play-all').textContent = paused ? '▶ 整曲试听' : '▶ 播放中…';
+}
+
 function stopPlay() {
-  playing = false;
-  voices.forEach(v => { v.gain.cancelScheduledValues(ctx.currentTime); v.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03); });
+  voices.forEach(v => {
+    if (paused && v.context === ctx) { v.disconnect(); return; }
+    const t = v.context.currentTime;
+    v.gain.cancelScheduledValues(t); v.gain.setTargetAtTime(0.0001, t, 0.03);
+  });
   voices.clear();
-  if (timer) { clearTimeout(timer); timer = null; }
+  playing = paused = false;
+  clearTimeout(freezeTimer);
+  jobs.forEach(j => clearTimeout(j.id));
+  jobs = [];
   if (activeEl) { activeEl.classList.remove('playing'); activeEl = null; }
   document.getElementById('btn-stop').style.display = 'none';
+  document.getElementById('btn-pause').style.display = 'none';
   document.getElementById('btn-play-all').textContent = '▶ 整曲试听';
 }
 
@@ -830,11 +888,15 @@ function startPlay(secId = null) {
   const list = secId ? playNodes.filter(x => x.secId === secId) : playNodes;
   if (!list.length) return;
   playing = true;
+  openScoreAudio();
   document.getElementById('btn-stop').style.display = 'inline-flex';
+  document.getElementById('btn-pause').style.display = 'inline-flex';
+  document.getElementById('btn-pause').textContent = '❚❚ 暂停';
   document.getElementById('btn-play-all').textContent = '▶ 播放中…';
   const GRACE_SEC = 0.085;
   const held = i => i < list.length && (list[i].p === '-' || list[i].tied);
-  let idx = 0, due = performance.now();
+  let idx = 0;
+  due = performance.now();
   function next() {
     if (!playing || idx >= list.length) { stopPlay(); return; }
     const secPerBeat = 60 / (Number(document.getElementById('bpm-slider').value) || 70);
@@ -849,12 +911,13 @@ function startPlay(secId = null) {
       showHUD(item.p);
       const lead = item.grace.length * GRACE_SEC, freq = NOTE_DB[item.p].freq;
       const len = Math.max(0.12, beats * secPerBeat * 0.94 - lead);
-      item.grace.forEach((k, gi) => setTimeout(() => { if (playing) playTone(NOTE_DB[k].freq, GRACE_SEC); }, gi * GRACE_SEC * 1000));
-      const main = () => { if (playing) playTone(freq, len, item.slide ? freq * 0.75 : 0); };
-      if (lead) setTimeout(main, lead * 1000); else main();
+      const start = performance.now();
+      item.grace.forEach((k, gi) => later(() => playTone(NOTE_DB[k].freq, GRACE_SEC, 0, true), start + gi * GRACE_SEC * 1000));
+      const main = () => playTone(freq, len, item.slide ? freq * 0.75 : 0, true);
+      if (lead) later(main, start + lead * 1000); else main();
     }
     due += item.d * secPerBeat * 1000;
-    timer = setTimeout(next, Math.max(0, due - performance.now()));
+    later(next, due);
   }
   next();
 }
@@ -867,6 +930,16 @@ document.getElementById('bpm-slider').addEventListener('input', e => {
 });
 document.getElementById('btn-play-all').addEventListener('click', () => startPlay(null));
 document.getElementById('btn-stop').addEventListener('click', stopPlay);
+document.getElementById('btn-pause').addEventListener('click', togglePause);
+// Space plays, pauses and resumes. It must not also press the focused button or scroll the page; Enter still presses buttons
+const isSpace = e => (e.code === 'Space' || e.key === ' ') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey;
+document.addEventListener('keydown', e => {
+  if (!isSpace(e)) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  if (playing) togglePause(); else startPlay(null);
+});
+document.addEventListener('keyup', e => { if (isSpace(e)) e.preventDefault(); });
 document.getElementById('btn-print').addEventListener('click', () => { stopPlay(); window.print(); });
 document.getElementById('hud-close').addEventListener('click', () => {
   document.body.classList.add('hide-hud');
